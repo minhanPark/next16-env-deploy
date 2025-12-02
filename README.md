@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# nextjs에서 env 파일로 각각 배포하기
 
-## Getting Started
+## .env 파일생성
 
-First, run the development server:
-
-```bash
+```
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+위와 같이 명령어 입력 시 개발 모드가 실행되고, .env.development 파일이 우선 적용된다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+npm run build
+npm run start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+위와 같이 명령어 입력 시 프로덕션 모드가 실행되고, .env.production 파일이 우선 적용된다.
 
-## Learn More
+## 배포 전 standalone 설정
 
-To learn more about Next.js, take a look at the following resources:
+```ts
+const nextConfig: NextConfig = {
+  output: "standalone",
+};
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+원래 배포할때는 "npm run start"를 하기 위해서 node_modules 등 전체가 필요하지만 standalone 설정을 하면 nextjs에서 프로덕션 배포에 필요한 필요한 파일들만 모아서 배포할 수 있게 된다.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+standalone 폴더와 함께 최소한의 server.js 파일이 함께 생성되면서 해당 파일을 node로 실행시키면 프로덕션으로 서비스를 실행할 수 있다.
